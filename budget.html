@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var S=Storage.prototype;S.getItem=function(){return null};S.setItem=function(){};S.removeItem=function(){};}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREE DEMO · Beacon Budget Planner</title>
+<style>
+  :root{
+    --ink:#0A0E14; --ink2:#0E1219; --gun:#1C2432; --slate:#2B3547;
+    --champ:#E8B968; --champ-br:#FFC93C; --champ-dk:#B07E31;
+    --copper:#C9876A; --teal:#5AA9BE; --green:#7CE38B; --red:#FF8A80;
+    --text:#EAEDF2; --steel:#8A97AD; --silver:#C9CFDA;
+    --field:#171D28; --field-br:#2A3447; --line:rgba(201,207,218,.08);
+    --card:#121722; --card-br:rgba(232,185,104,.14);
+    --radius:16px; --radius-sm:11px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:
+     radial-gradient(1200px 600px at 80% -10%, rgba(232,185,104,.06), transparent 60%),
+     radial-gradient(900px 500px at -10% 110%, rgba(90,169,190,.05), transparent 55%),
+     var(--ink);
+     color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+
+  /* ---------- header ---------- */
+  header{display:flex;align-items:center;gap:16px;padding:22px 24px;margin:20px 0 26px;
+    background:linear-gradient(100deg,var(--gun),var(--ink2));
+    border:1px solid var(--card-br);border-radius:var(--radius);
+    box-shadow:0 10px 40px rgba(0,0,0,.45);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;flex:1;min-width:240px}
+  .brand svg{width:40px;height:58px;flex-shrink:0;filter:drop-shadow(0 0 14px rgba(255,201,60,.35))}
+  .brand .name{font-size:21px;font-weight:800;letter-spacing:3px;color:var(--text);line-height:1}
+  .brand .name b{color:var(--champ)}
+  .brand .tag{font-size:12px;color:var(--steel);letter-spacing:.3px;margin-top:5px}
+  .toolbar{display:flex;gap:9px;flex-wrap:wrap}
+  button.tb{background:rgba(255,255,255,.04);color:var(--silver);border:1px solid var(--field-br);
+    padding:9px 14px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;letter-spacing:.3px;
+    transition:.15s;display:inline-flex;align-items:center;gap:7px}
+  button.tb:hover{background:rgba(232,185,104,.12);border-color:var(--champ-dk);color:var(--text)}
+  button.tb.primary{background:linear-gradient(180deg,var(--champ-br),var(--champ));color:#2a1e06;border:none}
+  button.tb.primary:hover{filter:brightness(1.07)}
+
+  /* ---------- hero summary ---------- */
+  .hero{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:16px;margin-bottom:26px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;position:relative;overflow:hidden}
+  .stat .cap{font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:var(--steel);text-transform:uppercase}
+  .stat .val{font-size:30px;font-weight:800;margin-top:8px;letter-spacing:-.5px}
+  .stat.inc .val{color:var(--silver)} .stat.asn .val{color:var(--silver)}
+  .stat.left{background:linear-gradient(140deg,var(--slate),var(--ink2));border:1px solid var(--card-br)}
+  .stat.left .val{color:var(--champ)}
+  .stat.left .status{font-size:13px;font-weight:700;margin-top:4px}
+  .ring-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 20px;display:flex;align-items:center;gap:16px}
+  .ring-card .meta{flex:1}
+  .ring-card .meta .cap{font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:var(--steel);text-transform:uppercase}
+  .ring-card .meta .sub{font-size:12.5px;color:var(--steel);margin-top:6px;line-height:1.5}
+  .donut{width:96px;height:96px;flex-shrink:0}
+
+  /* ---------- panels ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:18px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .panel h2{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--champ);
+    display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .panel h2 .sub{color:var(--steel);font-weight:600;letter-spacing:.3px;font-size:11px;text-transform:none}
+  .grouprow{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}
+  .grouprow .gname{font-size:14px;font-weight:700;color:var(--text);letter-spacing:.3px}
+  .grouprow .gsub{font-size:12.5px;color:var(--steel)}
+  .grouprow .gsub b{color:var(--champ)}
+
+  table{width:100%;border-collapse:collapse}
+  thead th{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--steel);text-transform:uppercase;
+    text-align:right;padding:6px 8px 10px}
+  thead th.l{text-align:left}
+  td{padding:4px 8px}
+  .field{width:100%;background:var(--field);border:1px solid var(--field-br);border-radius:9px;
+    color:var(--text);font-family:var(--font);font-size:14px;padding:9px 11px;transition:.15s}
+  .field::placeholder{color:#5a6475}
+  .field:focus{outline:none;border-color:var(--champ);background:#1b2230;box-shadow:0 0 0 3px rgba(232,185,104,.12)}
+  td.name .field{font-weight:500}
+  td.num{width:150px}
+  td.num .field{text-align:right;font-variant-numeric:tabular-nums}
+  td.calc{width:130px;text-align:right;font-variant-numeric:tabular-nums;color:var(--steel);font-size:13.5px;padding-right:14px}
+  td.calc.neg{color:var(--red);font-weight:700}
+  td.del{width:34px;text-align:center}
+  .del-btn{background:none;border:none;color:#4a5568;cursor:pointer;font-size:17px;line-height:1;padding:4px;border-radius:6px;transition:.15s}
+  .del-btn:hover{color:var(--red);background:rgba(255,138,128,.1)}
+  .addrow{margin:6px 0 2px}
+  .add-btn{background:none;border:1px dashed var(--field-br);color:var(--steel);border-radius:9px;
+    padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s;letter-spacing:.3px}
+  .add-btn:hover{border-color:var(--champ-dk);color:var(--champ);background:rgba(232,185,104,.06)}
+  .subtotal{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:8px 8px 2px;
+    border-top:1px solid var(--line)}
+  .subtotal .lbl{font-size:12px;font-weight:700;color:var(--steel);letter-spacing:.4px}
+  .subtotal .amt{font-size:14px;font-weight:800;color:var(--champ);font-variant-numeric:tabular-nums}
+
+  .footer{margin-top:26px;text-align:center;color:#5a6475;font-size:11.5px;line-height:1.7}
+  .footer b{color:var(--steel)}
+  .modal-ov{position:fixed;inset:0;background:rgba(5,7,11,.72);display:none;align-items:center;justify-content:center;z-index:100}
+  .modal-ov.show{display:flex}
+  .modal{background:linear-gradient(160deg,var(--gun),var(--ink2));border:1px solid var(--card-br);border-radius:16px;
+    padding:26px 26px 20px;max-width:390px;width:90%;box-shadow:0 20px 70px rgba(0,0,0,.65)}
+  .modal p{color:var(--text);font-size:15px;line-height:1.55;margin-bottom:22px}
+  .modal .row{display:flex;gap:10px;justify-content:flex-end}
+  .modal button{padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;
+    border:1px solid var(--field-br);background:rgba(255,255,255,.04);color:var(--silver);transition:.15s}
+  .modal button:hover{border-color:var(--champ-dk);color:var(--text)}
+  .modal button.ok{background:linear-gradient(180deg,var(--champ-br),var(--champ));color:#2a1e06;border:none}
+  .modal button.ok:hover{filter:brightness(1.07);color:#2a1e06}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;
+    background:var(--slate);color:var(--text);border:1px solid var(--card-br);padding:11px 20px;border-radius:11px;
+    font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr 1fr}
+    .brand .name{font-size:18px;letter-spacing:2px}
+  }
+  @media (max-width:520px){ .hero{grid-template-columns:1fr} td.num{width:120px} }
+
+  @media print{
+    html,body{background:#fff;color:#111}
+    .toolbar,.add-btn,.del,.del-btn,.footer .no-print{display:none!important}
+    header{box-shadow:none;border-color:#ccc;background:#0E1219;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .panel,.stat,.ring-card,.stat.left{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .field{border-color:#ccc;background:#fff;color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 100 145" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F5F5F5"/><stop offset="46%" stop-color="#ABABB2"/>
+            <stop offset="100%" stop-color="#44444A"/></linearGradient>
+          <radialGradient id="g2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF6D6"/><stop offset="42%" stop-color="#FFC93C"/>
+            <stop offset="78%" stop-color="#FF9F1C" stop-opacity=".5"/><stop offset="100%" stop-color="#FF9F1C" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="50" cy="46" r="42" fill="url(#g2)"/>
+        <path d="M42,32 L58,32 L50,14 Z" fill="url(#g1)"/><circle cx="50" cy="10" r="4" fill="url(#g1)"/>
+        <rect x="37" y="30" width="26" height="4" fill="url(#g1)"/><rect x="40" y="34" width="20" height="24" fill="url(#g2)"/>
+        <rect x="37" y="58" width="26" height="4" fill="url(#g1)"/><rect x="33" y="74" width="34" height="5" fill="url(#g1)"/>
+        <path d="M41,79 C39,96 34,116 29,133 L71,133 C66,116 61,96 59,79 Z" fill="url(#g1)"/>
+        <path d="M27,133 L73,133 L77,141 L23,141 Z" fill="url(#g1)"/>
+        <rect x="44" y="108" width="12" height="20" rx="5" fill="#1A1A1A"/>
+      </svg>
+      <div>
+        <div class="name"><b>BEACON</b> BUDGET</div>
+        <div class="tag">Zero-based budgeting &bull; clarity for every dollar</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="tb" id="btnPrint">&#x1F5A8; Save / Print</button>
+      <button class="tb" id="btnExport">&#x2193; Export</button>
+      <button class="tb" id="btnImport">&#x2191; Import</button>
+      <button class="tb" id="btnNewMonth">&#x21BB; New month</button>
+      <button class="tb" id="btnReset">Reset</button>
+      <input type="file" id="fileImport" accept="application/json" style="display:none">
+    </div>
+  </header>
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="stat inc"><div class="cap">Expected Income</div><div class="val" id="sIncome">$0</div></div>
+    <div class="stat asn"><div class="cap">Assigned</div><div class="val" id="sAssigned">$0</div></div>
+    <div class="stat left"><div class="cap">Left to Budget</div><div class="val" id="sLeft">$0</div>
+      <div class="status" id="sStatus">&nbsp;</div></div>
+    <div class="ring-card">
+      <svg class="donut" id="donut" viewBox="0 0 42 42" aria-hidden="true"></svg>
+      <div class="meta"><div class="cap">Allocation</div>
+        <div class="sub" id="ringSub">Give every dollar a job.</div></div>
+    </div>
+  </div>
+
+  <!-- income -->
+  <div class="panel">
+    <h2>Income <span class="sub">— money coming in this month</span></h2>
+    <table><thead><tr><th class="l">Source</th><th>Amount</th><th></th></tr></thead>
+      <tbody id="incomeBody"></tbody></table>
+    <div class="addrow"><button class="add-btn" data-add="income">+ Add income source</button></div>
+  </div>
+
+  <!-- expenses -->
+  <div class="panel">
+    <h2>Expenses <span class="sub">— assign every dollar until Left to Budget is $0</span></h2>
+    <table><thead><tr><th class="l">Category</th><th>Planned</th><th>Spent</th><th>Left</th><th></th></tr></thead></table>
+    <div id="groups"></div>
+    <div class="addrow" style="margin-top:14px"><button class="add-btn" id="addGroup">+ Add a group</button></div>
+  </div>
+
+  <div class="footer">
+    <div>&copy; 2026 Beacon Financial Tools &bull; Personal-use license &bull; v1.0</div>
+    <div><b>Beacon Financial Tools</b> &bull; Ultimate Budget Planner</div>
+    <div class="no-print">Your data is saved automatically in this browser on this device. Use Export to back it up or move it.</div>
+    <div>An organizing tool, not financial advice.</div>
+  </div>
+</div>
+
+<div class="modal-ov" id="modalOv"><div class="modal">
+  <p id="modalMsg"></p>
+  <div class="row"><button id="modalCancel">Cancel</button><button id="modalAlt" style="display:none"></button><button class="ok" id="modalOk">Confirm</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  const KEY="beaconBudgetV1";
+  const fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  const fmt2=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+  const groupColors=["#E8B968","#5AA9BE","#C9876A","#9B8BD4","#6FB98F","#D98C7A","#8A97AD","#E0C27A"];
+
+  function defaults(){
+    return {
+      income:[{name:"Paycheck 1",amount:2600},{name:"Paycheck 2",amount:2600},{name:"Other income",amount:300}],
+      groups:[
+        {name:"Housing",cats:[{name:"Rent / Mortgage",planned:1500,spent:1500},{name:"Electricity",planned:90,spent:88},
+          {name:"Water",planned:45,spent:0},{name:"Internet",planned:70,spent:70},{name:"Phone",planned:80,spent:80}]},
+        {name:"Transportation",cats:[{name:"Car Payment",planned:320,spent:320},{name:"Fuel",planned:160,spent:52},
+          {name:"Insurance",planned:130,spent:0},{name:"Maintenance",planned:50,spent:0}]},
+        {name:"Food",cats:[{name:"Groceries",planned:550,spent:238},{name:"Restaurants",planned:200,spent:38}]},
+        {name:"Savings",cats:[{name:"Emergency Fund",planned:300,spent:300},{name:"Investments",planned:400,spent:0},
+          {name:"Sinking Funds",planned:200,spent:0}]},
+        {name:"Personal & Health",cats:[{name:"Health Insurance",planned:220,spent:0},{name:"Subscriptions",planned:55,spent:55},
+          {name:"Gym",planned:40,spent:40},{name:"Personal Care",planned:60,spent:0},{name:"Clothing",planned:80,spent:0},
+          {name:"Medical / Pharmacy",planned:60,spent:0}]},
+        {name:"Debt Payments",cats:[{name:"Credit Card",planned:250,spent:250},{name:"Student Loan",planned:220,spent:0}]},
+        {name:"Lifestyle & Giving",cats:[{name:"Entertainment",planned:120,spent:0},{name:"Travel",planned:120,spent:0},
+          {name:"Hobbies",planned:80,spent:0},{name:"Charity / Gifts",planned:100,spent:0}]}
+      ]
+    };
+  }
+
+  let state=load();
+  function load(){ try{const r=localStorage.getItem(KEY); if(r) return JSON.parse(r);}catch(e){} return defaults(); }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+
+  const $=s=>document.querySelector(s);
+  function num(v){ v=parseFloat(v); return isFinite(v)?v:0; }
+
+  // custom confirm — native confirm() is blocked in sandboxed/locked-down browsers
+  function customConfirm(msg, onYes){
+    const ov=$("#modalOv"); $("#modalMsg").textContent=msg; ov.classList.add("show");
+    const ok=$("#modalOk"), cancel=$("#modalCancel");
+    const close=()=>{ ov.classList.remove("show"); ok.onclick=null; cancel.onclick=null; ov.onclick=null; };
+    ok.onclick=()=>{ close(); onYes(); };
+    cancel.onclick=close;
+    ov.onclick=(e)=>{ if(e.target===ov) close(); };
+  }
+
+  /* ---------- render dynamic lists ---------- */
+  function renderIncome(){
+    const b=$("#incomeBody"); b.innerHTML="";
+    state.income.forEach((r,i)=>{
+      const tr=document.createElement("tr");
+      tr.innerHTML=
+        `<td class="name"><input class="field" data-sec="income" data-i="${i}" data-f="name" value="${esc(r.name)}" placeholder="Income source"></td>`+
+        `<td class="num"><input class="field" data-sec="income" data-i="${i}" data-f="amount" value="${r.amount||''}" inputmode="decimal" placeholder="0"></td>`+
+        `<td class="del"><button class="del-btn" data-del="income" data-i="${i}" title="Remove">&times;</button></td>`;
+      b.appendChild(tr);
+    });
+  }
+  function renderGroups(){
+    const host=$("#groups"); host.innerHTML="";
+    state.groups.forEach((g,gi)=>{
+      const wrap=document.createElement("div");
+      const gp=groupPlanned(g), gs=groupSpent(g);
+      const head=document.createElement("div"); head.className="grouprow";
+      head.innerHTML=`<input class="field" style="max-width:260px;font-weight:700" data-sec="group" data-g="${gi}" data-f="name" value="${esc(g.name)}">`+
+        `<div class="gsub">Planned <b>${fmt.format(gp)}</b> &nbsp;·&nbsp; Spent ${fmt.format(gs)}</div>`;
+      wrap.appendChild(head);
+      const tbl=document.createElement("table"); const tb=document.createElement("tbody");
+      g.cats.forEach((c,ci)=>{
+        const left=num(c.planned)-num(c.spent);
+        const tr=document.createElement("tr");
+        tr.innerHTML=
+          `<td class="name"><input class="field" data-sec="cat" data-g="${gi}" data-c="${ci}" data-f="name" value="${esc(c.name)}" placeholder="Category"></td>`+
+          `<td class="num"><input class="field" data-sec="cat" data-g="${gi}" data-c="${ci}" data-f="planned" value="${c.planned||''}" inputmode="decimal" placeholder="0"></td>`+
+          `<td class="num"><input class="field" data-sec="cat" data-g="${gi}" data-c="${ci}" data-f="spent" value="${c.spent||''}" inputmode="decimal" placeholder="0"></td>`+
+          `<td class="calc ${left<0?'neg':''}">${fmt.format(left)}</td>`+
+          `<td class="del"><button class="del-btn" data-delcat="1" data-g="${gi}" data-c="${ci}" title="Remove">&times;</button></td>`;
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb); wrap.appendChild(tbl);
+      const add=document.createElement("div"); add.className="addrow";
+      add.innerHTML=`<button class="add-btn" data-addcat="${gi}">+ Add category</button>`+
+        ` <button class="add-btn" data-delgroup="${gi}" style="border-color:transparent;color:#4a5568">Remove group</button>`;
+      wrap.appendChild(add);
+      host.appendChild(wrap);
+    });
+  }
+  function esc(s){ return String(s==null?'':s).replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+  /* ---------- compute ---------- */
+  const totalIncome=()=>state.income.reduce((s,r)=>s+num(r.amount),0);
+  const groupPlanned=g=>g.cats.reduce((s,c)=>s+num(c.planned),0);
+  const groupSpent=g=>g.cats.reduce((s,c)=>s+num(c.spent),0);
+  const totalPlanned=()=>state.groups.reduce((s,g)=>s+groupPlanned(g),0);
+
+  function recompute(){
+    const inc=totalIncome(), asn=totalPlanned(), left=inc-asn;
+    $("#sIncome").textContent=fmt.format(inc);
+    $("#sAssigned").textContent=fmt.format(asn);
+    $("#sLeft").textContent=fmt.format(left);
+    const st=$("#sStatus"), lv=$("#sLeft");
+    if(Math.abs(left)<0.5){ st.textContent="Balanced ✓"; st.style.color="var(--green)"; lv.style.color="var(--green)"; }
+    else if(left>0){ st.textContent="Assign "+fmt.format(left)+" more"; st.style.color="var(--champ)"; lv.style.color="var(--champ)"; }
+    else { st.textContent="Over by "+fmt.format(-left); st.style.color="var(--red)"; lv.style.color="var(--red)"; }
+    drawDonut();
+    // refresh group subtotals text without full re-render
+    document.querySelectorAll('.grouprow').forEach((row,gi)=>{
+      const g=state.groups[gi]; if(!g) return;
+      const sub=row.querySelector('.gsub');
+      if(sub) sub.innerHTML=`Planned <b>${fmt.format(groupPlanned(g))}</b> &nbsp;·&nbsp; Spent ${fmt.format(groupSpent(g))}`;
+    });
+    // refresh "Left" calc cells
+    document.querySelectorAll('td.calc').forEach(td=>{});
+    save();
+  }
+
+  function drawDonut(){
+    const svg=$("#donut"); const planned=totalPlanned(); const inc=totalIncome();
+    svg.innerHTML="";
+    const cx=21,cy=21,r=15.9155, C=2*Math.PI*r;
+    // track
+    svg.appendChild(circle(cx,cy,r,"#232c3a",3.4));
+    let offset=0;
+    const base = planned>0?planned:1;
+    state.groups.forEach((g,i)=>{
+      const frac=groupPlanned(g)/base; if(frac<=0) return;
+      const len=frac*C;
+      const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",r);
+      c.setAttribute("fill","none");c.setAttribute("stroke",groupColors[i%groupColors.length]);
+      c.setAttribute("stroke-width",3.4);
+      c.setAttribute("stroke-dasharray",`${len} ${C-len}`);
+      c.setAttribute("stroke-dashoffset",`${-offset}`);
+      c.setAttribute("transform",`rotate(-90 ${cx} ${cy})`);
+      svg.appendChild(c); offset+=len;
+    });
+    const pct = inc>0?Math.round(planned/inc*100):0;
+    const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+    t.setAttribute("x",cx);t.setAttribute("y",cy+1.5);t.setAttribute("text-anchor","middle");
+    t.setAttribute("font-size","7.5");t.setAttribute("font-weight","800");t.setAttribute("fill","#EAEDF2");
+    t.textContent=pct+"%"; svg.appendChild(t);
+    const t2=document.createElementNS("http://www.w3.org/2000/svg","text");
+    t2.setAttribute("x",cx);t2.setAttribute("y",cy+6.5);t2.setAttribute("text-anchor","middle");
+    t2.setAttribute("font-size","3.1");t2.setAttribute("fill","#8A97AD");t2.setAttribute("letter-spacing","0.5");
+    t2.textContent="ASSIGNED"; svg.appendChild(t2);
+    $("#ringSub").textContent = pct<100?`You've assigned ${pct}% of your income.`
+      : pct===100? "Every dollar is assigned. ✓" : `You've assigned ${pct}% — over your income.`;
+  }
+  function circle(cx,cy,r,stroke,w){
+    const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",r);c.setAttribute("fill","none");
+    c.setAttribute("stroke",stroke);c.setAttribute("stroke-width",w); return c;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("input",e=>{
+    const el=e.target; if(!el.classList.contains("field")) return;
+    const f=el.dataset.f, val=(f==="name")?el.value:num(el.value);
+    if(el.dataset.sec==="income"){ state.income[+el.dataset.i][f]=val; }
+    else if(el.dataset.sec==="group"){ state.groups[+el.dataset.g].name=el.value; }
+    else if(el.dataset.sec==="cat"){
+      const g=+el.dataset.g,c=+el.dataset.c; state.groups[g].cats[c][f]=val;
+      if(f==="planned"||f==="spent"){ // update the row's Left cell live
+        const row=el.closest("tr"); const cc=state.groups[g].cats[c];
+        const left=num(cc.planned)-num(cc.spent);
+        const calc=row.querySelector("td.calc");
+        if(calc){ calc.textContent=fmt.format(left); calc.classList.toggle("neg",left<0); }
+      }
+    }
+    recompute();
+  });
+  document.addEventListener("click",e=>{
+    const t=e.target;
+    if(t.dataset.add==="income"){ state.income.push({name:"",amount:0}); renderIncome(); recompute(); focusLast("#incomeBody"); }
+    else if(t.dataset.del==="income"){ state.income.splice(+t.dataset.i,1); renderIncome(); recompute(); }
+    else if(t.dataset.addcat!=null){ state.groups[+t.dataset.addcat].cats.push({name:"",planned:0,spent:0}); renderGroups(); recompute(); }
+    else if(t.dataset.delcat!=null){ state.groups[+t.dataset.g].cats.splice(+t.dataset.c,1); renderGroups(); recompute(); }
+    else if(t.id==="addGroup"){ state.groups.push({name:"New Group",cats:[{name:"",planned:0,spent:0}]}); renderGroups(); recompute(); }
+    else if(t.dataset.delgroup!=null){ const gi=+t.dataset.delgroup; customConfirm("Remove this whole group and its categories?", ()=>{ state.groups.splice(gi,1); renderGroups(); recompute(); }); }
+  });
+  function focusLast(sel){ const inps=document.querySelectorAll(sel+" input.field"); if(inps.length) inps[inps.length-2||0].focus(); }
+
+  function blank(){ const d=defaults(); return { income:[{name:"Paycheck",amount:0}], groups:d.groups.map(g=>({name:g.name,cats:g.cats.map(c=>({name:c.name,planned:0,spent:0}))})) }; }
+
+  // two-option modal: used by Reset so buyers can start blank OR reload the sample
+  function choiceModal(msg, okText, onOk, altText, onAlt){
+    const ov=$("#modalOv"); $("#modalMsg").textContent=msg;
+    const ok=$("#modalOk"), alt=$("#modalAlt"), cancel=$("#modalCancel");
+    ok.textContent=okText; alt.textContent=altText; alt.style.display="inline-block"; ov.classList.add("show");
+    const close=()=>{ ov.classList.remove("show"); ok.textContent="Confirm"; alt.style.display="none";
+      ok.onclick=null; alt.onclick=null; cancel.onclick=null; ov.onclick=null; };
+    ok.onclick=()=>{ close(); onOk(); };
+    alt.onclick=()=>{ close(); onAlt(); };
+    cancel.onclick=close;
+    ov.onclick=(e)=>{ if(e.target===ov) close(); };
+  }
+  $("#btnReset").onclick=()=>{ choiceModal("Start over? Pick a blank budget (categories kept, amounts cleared) or reload the sample. Your current entries will be cleared.", "Start blank", ()=>{ state=blank(); try{localStorage.removeItem(KEY);}catch(e){} renderAll(); toast("Blank budget ready"); }, "Load sample", ()=>{ state=defaults(); try{localStorage.removeItem(KEY);}catch(e){} renderAll(); toast("Sample budget loaded"); }); };
+  $("#btnNewMonth").onclick=()=>{ customConfirm("Start a new month? Every Spent amount is cleared and your plan is kept. Tip: Export first if you want a copy of this month.", ()=>{ state.groups.forEach(g=>g.cats.forEach(c=>{c.spent=0;})); renderAll(); toast("New month started - plan kept"); }); };
+  $("#btnExport").onclick=()=>{
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="beacon-budget.json"; a.click(); URL.revokeObjectURL(a.href); toast("Exported beacon-budget.json");
+  };
+  $("#btnImport").onclick=()=>$("#fileImport").click();
+  $("#fileImport").onchange=e=>{
+    const f=e.target.files[0]; if(!f) return; const rd=new FileReader();
+    rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(d&&d.income&&d.groups){ state=d; renderAll(); toast("Budget imported"); } else toast("That file didn't look right"); }catch(x){ toast("Couldn't read that file"); } };
+    rd.readAsText(f); e.target.value="";
+  };
+  $("#btnPrint").onclick=()=>window.print();
+
+  let tT;
+  function toast(m){ const el=$("#toast"); el.textContent=m; el.classList.add("show"); clearTimeout(tT); tT=setTimeout(()=>el.classList.remove("show"),1900); }
+
+  function renderAll(){ renderIncome(); renderGroups(); recompute(); }
+  renderAll();
+})();
+</script>
+<div id="bdemo" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:linear-gradient(90deg,#1C2432,#2B3547);border-top:1px solid rgba(232,185,104,.5);color:#EAEDF2;font:600 14px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:12px 18px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center"><span style="color:#E8B968;letter-spacing:2px;font-weight:800">FREE DEMO</span><span>Try everything with sample data. Changes aren't saved, and backups are turned off.</span><span>Get the full Beacon Budget Planner at <b style="color:#E8B968">etsy.com/shop/BeaconFinancialTools</b></span></div><div style="height:64px"></div>
+<script>(function(){function off(){document.querySelectorAll('button').forEach(function(b){var t=(b.innerText||'').trim();if(/^(\u2193 ?|\u2191 ?)?(Export|Import)$/i.test(t)||/Export|Import/.test(t)&&t.length<14){b.disabled=true;b.title='Available in the full version';b.style.opacity='.4'}});var f=document.querySelectorAll('input[type=file]');f.forEach(function(i){i.disabled=true})}off();setInterval(off,1500);})();</script></body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var S=Storage.prototype;S.getItem=function(){return null};S.setItem=function(){};S.removeItem=function(){};}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREE DEMO · Beacon Savings Goals</title>
+<style>
+  :root{
+    --ink:#0A0E14;--ink2:#0E1219;--gun:#1C2432;--slate:#2B3547;
+    --champ:#E8B968;--champ-br:#FFC93C;--champ-dk:#B07E31;
+    --teal:#5AA9BE;--green:#7CE38B;--red:#FF8A80;
+    --text:#EAEDF2;--steel:#8A97AD;--silver:#C9CFDA;
+    --field:#171D28;--field-br:#2A3447;--line:rgba(201,207,218,.08);
+    --card:#121722;--card-br:rgba(232,185,104,.14);
+    --radius:16px;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:
+     radial-gradient(1200px 600px at 80% -10%, rgba(232,185,104,.06), transparent 60%),
+     radial-gradient(900px 500px at -10% 110%, rgba(90,169,190,.05), transparent 55%),
+     var(--ink);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+  header{display:flex;align-items:center;gap:16px;padding:22px 24px;margin:20px 0 26px;
+    background:linear-gradient(100deg,var(--gun),var(--ink2));border:1px solid var(--card-br);border-radius:var(--radius);
+    box-shadow:0 10px 40px rgba(0,0,0,.45);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;flex:1;min-width:240px}
+  .brand svg{width:40px;height:58px;flex-shrink:0;filter:drop-shadow(0 0 14px rgba(255,201,60,.35))}
+  .brand .name{font-size:21px;font-weight:800;letter-spacing:3px;line-height:1}
+  .brand .name b{color:var(--champ)}
+  .brand .tag{font-size:12px;color:var(--steel);letter-spacing:.3px;margin-top:5px}
+  .toolbar{display:flex;gap:9px;flex-wrap:wrap}
+  button.tb{background:rgba(255,255,255,.04);color:var(--silver);border:1px solid var(--field-br);
+    padding:9px 14px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;letter-spacing:.3px;transition:.15s}
+  button.tb:hover{background:rgba(232,185,104,.12);border-color:var(--champ-dk);color:var(--text)}
+
+  .hero{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:16px;margin-bottom:26px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .stat .cap{font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:var(--steel);text-transform:uppercase}
+  .stat .val{font-size:28px;font-weight:800;margin-top:8px;letter-spacing:-.5px;color:var(--silver)}
+  .stat .sub{font-size:12px;color:var(--steel);margin-top:4px}
+  .stat.saved .val{color:var(--champ)}
+  .ring-card{background:linear-gradient(140deg,var(--slate),var(--ink2));border:1px solid var(--card-br);border-radius:var(--radius);
+    padding:14px 18px;display:flex;align-items:center;gap:16px}
+  .ring-card .meta .cap{font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:var(--steel);text-transform:uppercase}
+  .ring-card .meta .sub{font-size:12.5px;color:var(--silver);margin-top:6px;line-height:1.5}
+  .ring{width:92px;height:92px;flex-shrink:0}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;
+    box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .panel h2{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--champ);margin-bottom:10px;
+    display:flex;align-items:center;gap:10px}
+  .panel h2 .sub{color:var(--steel);font-weight:600;letter-spacing:.3px;font-size:11px;text-transform:none}
+  table{width:100%;border-collapse:collapse}
+  thead th{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--steel);text-transform:uppercase;text-align:right;padding:6px 8px 10px}
+  thead th.l{text-align:left}
+  td{padding:5px 8px;vertical-align:middle}
+  .field{width:100%;background:var(--field);border:1px solid var(--field-br);border-radius:9px;color:var(--text);
+    font-family:var(--font);font-size:14px;padding:9px 11px;transition:.15s}
+  .field::placeholder{color:#5a6475}
+  .field:focus{outline:none;border-color:var(--champ);background:#1b2230;box-shadow:0 0 0 3px rgba(232,185,104,.12)}
+  td.num{width:118px}
+  td.num .field{text-align:right;font-variant-numeric:tabular-nums}
+  td.prog{width:180px}
+  .pbar{height:18px;border-radius:9px;background:#1a2230;overflow:hidden;position:relative}
+  .pbar span{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--champ),var(--champ-br));transition:width .25s}
+  .pbar.done span{background:linear-gradient(90deg,#4FA86B,var(--green))}
+  .ptext{font-size:11.5px;color:var(--steel);text-align:right;margin-top:3px;font-variant-numeric:tabular-nums}
+  .ptext b{color:var(--champ)} .ptext.done b{color:var(--green)}
+  td.calc{text-align:right;font-variant-numeric:tabular-nums;color:var(--steel);font-size:13.5px;padding-right:10px}
+  td.calc .big{color:var(--text);font-weight:600}
+  td.del{width:34px;text-align:center}
+  .del-btn{background:none;border:none;color:#4a5568;cursor:pointer;font-size:17px;line-height:1;padding:4px;border-radius:6px;transition:.15s}
+  .del-btn:hover{color:var(--red);background:rgba(255,138,128,.1)}
+  .add-btn{background:none;border:1px dashed var(--field-br);color:var(--steel);border-radius:9px;padding:8px 14px;
+    font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s;letter-spacing:.3px;margin-top:10px}
+  .add-btn:hover{border-color:var(--champ-dk);color:var(--champ);background:rgba(232,185,104,.06)}
+  .legend{font-size:11.5px;color:#5a6475;margin-top:6px}
+
+  .footer{margin-top:26px;text-align:center;color:#5a6475;font-size:11.5px;line-height:1.7}
+  .footer b{color:var(--steel)}
+  .modal-ov{position:fixed;inset:0;background:rgba(5,7,11,.72);display:none;align-items:center;justify-content:center;z-index:100}
+  .modal-ov.show{display:flex}
+  .modal{background:linear-gradient(160deg,var(--gun),var(--ink2));border:1px solid var(--card-br);border-radius:16px;
+    padding:26px 26px 20px;max-width:390px;width:90%;box-shadow:0 20px 70px rgba(0,0,0,.65)}
+  .modal p{font-size:15px;line-height:1.55;margin-bottom:22px}
+  .modal .row{display:flex;gap:10px;justify-content:flex-end}
+  .modal button{padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--field-br);
+    background:rgba(255,255,255,.04);color:var(--silver);transition:.15s}
+  .modal button:hover{border-color:var(--champ-dk);color:var(--text)}
+  .modal button.ok{background:linear-gradient(180deg,var(--champ-br),var(--champ));color:#2a1e06;border:none}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--slate);
+    color:var(--text);border:1px solid var(--card-br);padding:11px 20px;border-radius:11px;font-size:13px;font-weight:600;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:900px){.hero{grid-template-columns:1fr 1fr}td.prog{width:140px}}
+  @media (max-width:520px){.hero{grid-template-columns:1fr}}
+  @media print{html,body{background:#fff;color:#111}.toolbar,.add-btn,.del,.del-btn{display:none!important}
+    header{background:#0E1219;-webkit-print-color-adjust:exact;print-color-adjust:exact}.field{background:#fff;color:#111;border-color:#ccc}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 100 145" aria-hidden="true"><defs>
+        <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF"/><stop offset="46%" stop-color="#ABABB2"/><stop offset="100%" stop-color="#44444A"/></linearGradient>
+        <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF6D6"/><stop offset="42%" stop-color="#FFC93C"/><stop offset="78%" stop-color="#FF9F1C" stop-opacity=".45"/><stop offset="100%" stop-color="#FF9F1C" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="50" cy="46" r="42" fill="url(#g)"/><path d="M42,32 L58,32 L50,14 Z" fill="url(#m)"/><circle cx="50" cy="10" r="4" fill="url(#m)"/>
+        <rect x="37" y="30" width="26" height="4" fill="url(#m)"/><rect x="40" y="34" width="20" height="24" fill="url(#g)"/>
+        <rect x="37" y="58" width="26" height="4" fill="url(#m)"/><rect x="33" y="74" width="34" height="5" fill="url(#m)"/>
+        <path d="M41,79 C39,96 34,116 29,133 L71,133 C66,116 61,96 59,79 Z" fill="url(#m)"/>
+        <path d="M27,133 L73,133 L77,141 L23,141 Z" fill="url(#m)"/><rect x="44" y="108" width="12" height="20" rx="5" fill="#1A1A1A"/></svg>
+      <div><div class="name"><b>BEACON</b> SAVINGS</div><div class="tag">Goals &amp; sinking funds &bull; watch every dollar grow</div></div>
+    </div>
+    <div class="toolbar">
+      <button class="tb" id="btnPrint">&#x1F5A8; Save / Print</button>
+      <button class="tb" id="btnExport">&#x2193; Export</button>
+      <button class="tb" id="btnImport">&#x2191; Import</button>
+      <button class="tb" id="btnReset">Reset</button>
+      <input type="file" id="fileImport" accept="application/json" style="display:none">
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="stat saved"><div class="cap">Total Saved</div><div class="val" id="sSaved">$0</div></div>
+    <div class="stat"><div class="cap">Total Target</div><div class="val" id="sTarget">$0</div></div>
+    <div class="stat"><div class="cap">Monthly Set-Aside</div><div class="val" id="sMonthly">$0</div><div class="sub">across all goals</div></div>
+    <div class="ring-card">
+      <svg class="ring" id="ring" viewBox="0 0 42 42" aria-hidden="true"></svg>
+      <div class="meta"><div class="cap">Overall Progress</div><div class="sub" id="ringSub">&nbsp;</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Your Goals <span class="sub">— fill in the gold fields; progress &amp; timing calculate automatically</span></h2>
+    <table><thead><tr>
+      <th class="l">Goal / Fund</th><th>Target</th><th>Saved</th><th>Monthly</th>
+      <th class="l" style="padding-left:14px">Progress</th><th>Remaining</th><th>Funded by</th><th></th>
+    </tr></thead><tbody id="goalBody"></tbody></table>
+    <button class="add-btn" id="addGoal">+ Add a goal</button>
+    <div class="legend">&#x270E; Tip: "Monthly" is what you set aside toward that goal each month — it drives the "Funded by" date.</div>
+  </div>
+
+  <div class="footer">
+    <div>&copy; 2026 Beacon Financial Tools &bull; Personal-use license &bull; v1.0</div>
+    <div><b>Beacon Financial Tools</b> &bull; Savings Goals &amp; Sinking Funds</div>
+    <div class="no-print">Saved automatically in this browser on this device. Export to back up or move it.</div>
+    <div>Projections assume steady monthly contributions. An organizing tool, not financial advice.</div>
+  </div>
+</div>
+
+<div class="modal-ov" id="modalOv"><div class="modal"><p id="modalMsg"></p>
+  <div class="row"><button id="modalCancel">Cancel</button><button id="modalAlt" style="display:none"></button><button class="ok" id="modalOk">Confirm</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  const KEY="beaconSavingsV1";
+  const fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  const $=s=>document.querySelector(s);
+  const num=v=>{v=parseFloat(v);return isFinite(v)?v:0;};
+
+  function defaults(){ return { goals:[
+    {name:"Emergency Fund",target:15000,saved:6200,monthly:300},
+    {name:"Vacation — Italy",target:4000,saved:1500,monthly:200},
+    {name:"New Car Fund",target:12000,saved:3000,monthly:250},
+    {name:"Home Down Payment",target:40000,saved:8500,monthly:500},
+    {name:"Holiday Gifts",target:1200,saved:400,monthly:100}
+  ]};}
+  let state=load();
+  function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return defaults();}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+  function monthsLabel(m){ if(m<=0)return "—"; const y=Math.floor(m/12),mm=m%12;
+    return (y?y+(y>1?" yrs":" yr"):"")+(y&&mm?" ":"")+(mm?mm+" mo":(y?"":"0 mo")); }
+  function dateLabel(m){ if(m<=0)return ""; const d=new Date(); d.setMonth(d.getMonth()+m);
+    return d.toLocaleString('en-US',{month:'short',year:'numeric'}); }
+
+  function renderGoals(){
+    const b=$("#goalBody"); b.innerHTML="";
+    state.goals.forEach((g,i)=>{
+      const tr=document.createElement("tr");
+      tr.innerHTML=
+        `<td class="name"><input class="field" data-i="${i}" data-f="name" value="${esc(g.name)}" placeholder="Goal name"></td>`+
+        `<td class="num"><input class="field" data-i="${i}" data-f="target" value="${g.target||''}" inputmode="decimal" placeholder="0"></td>`+
+        `<td class="num"><input class="field" data-i="${i}" data-f="saved" value="${g.saved||''}" inputmode="decimal" placeholder="0"></td>`+
+        `<td class="num" style="width:104px"><input class="field" data-i="${i}" data-f="monthly" value="${g.monthly||''}" inputmode="decimal" placeholder="0"></td>`+
+        `<td class="prog"><div class="pbar" data-bar="${i}"><span></span></div><div class="ptext" data-ptext="${i}"></div></td>`+
+        `<td class="calc" data-rem="${i}">—</td>`+
+        `<td class="calc" data-by="${i}">—</td>`+
+        `<td class="del"><button class="del-btn" data-del="${i}" title="Remove">&times;</button></td>`;
+      b.appendChild(tr);
+    });
+  }
+  function esc(s){return String(s==null?'':s).replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+  function drawRing(pct){
+    const svg=$("#ring"); svg.innerHTML=""; const cx=21,cy=21,r=15.9155,C=2*Math.PI*r;
+    const track=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    track.setAttribute("cx",cx);track.setAttribute("cy",cy);track.setAttribute("r",r);track.setAttribute("fill","none");
+    track.setAttribute("stroke","#232c3a");track.setAttribute("stroke-width",3.6); svg.appendChild(track);
+    const arc=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    arc.setAttribute("cx",cx);arc.setAttribute("cy",cy);arc.setAttribute("r",r);arc.setAttribute("fill","none");
+    arc.setAttribute("stroke", pct>=100?"#7CE38B":"#E8B968");arc.setAttribute("stroke-width",3.6);arc.setAttribute("stroke-linecap","round");
+    const len=Math.min(pct,100)/100*C; arc.setAttribute("stroke-dasharray",`${len} ${C-len}`);
+    arc.setAttribute("transform",`rotate(-90 ${cx} ${cy})`); svg.appendChild(arc);
+    const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+    t.setAttribute("x",cx);t.setAttribute("y",cy+2.4);t.setAttribute("text-anchor","middle");t.setAttribute("font-size","9");
+    t.setAttribute("font-weight","800");t.setAttribute("fill","#EAEDF2");t.textContent=Math.round(pct)+"%"; svg.appendChild(t);
+  }
+
+  function recompute(){
+    let totSaved=0,totTarget=0,totMonthly=0,maxMonths=0,anyUnfunded=false;
+    state.goals.forEach((g,i)=>{
+      const target=num(g.target),saved=num(g.saved),monthly=num(g.monthly);
+      const remaining=Math.max(target-saved,0);
+      const pct= target>0 ? Math.min(saved/target*100,100) : 0;
+      const done= target>0 && saved>=target;
+      totSaved+=saved; totTarget+=target; totMonthly+=(done?0:monthly);
+      let months= done?0 : (monthly>0? Math.ceil(remaining/monthly) : null);
+      if(!done && months!==null) maxMonths=Math.max(maxMonths,months);
+      if(!done && (months===null)) anyUnfunded=true;
+      // bar
+      const bar=document.querySelector(`[data-bar="${i}"]`);
+      if(bar){ bar.classList.toggle("done",done); bar.firstElementChild.style.width=pct+"%"; }
+      const pt=document.querySelector(`[data-ptext="${i}"]`);
+      if(pt){ pt.classList.toggle("done",done); pt.innerHTML= done? `<b>Funded &#x2713;</b>` : `<b>${Math.round(pct)}%</b>`; }
+      const rem=document.querySelector(`[data-rem="${i}"]`);
+      if(rem) rem.innerHTML = done? '<span class="big">$0</span>' : `<span class="big">${fmt.format(remaining)}</span>`;
+      const by=document.querySelector(`[data-by="${i}"]`);
+      if(by) by.innerHTML = done? 'done' : (months!==null? `${dateLabel(months)} <span style="color:#4a5568">&middot; ${monthsLabel(months)}</span>` : '<span style="color:#4a5568">set monthly</span>');
+    });
+    $("#sSaved").textContent=fmt.format(totSaved);
+    $("#sTarget").textContent=fmt.format(totTarget);
+    $("#sMonthly").textContent=fmt.format(totMonthly);
+    const overall= totTarget>0? totSaved/totTarget*100 : 0;
+    drawRing(overall);
+    const sub=$("#ringSub");
+    if(totTarget===0) sub.textContent="Add a goal to begin.";
+    else if(overall>=100) sub.innerHTML="All goals funded. &#x2713;";
+    else if(anyUnfunded) sub.innerHTML=`${fmt.format(totSaved)} of ${fmt.format(totTarget)} saved. Set a monthly amount on every goal to project a finish date.`;
+    else sub.innerHTML=`${fmt.format(totSaved)} of ${fmt.format(totTarget)} saved &bull; on track to fully funded by <b style="color:#EAEDF2">${dateLabel(maxMonths)}</b>.`;
+    persist();
+  }
+
+  /* events */
+  document.addEventListener("input",e=>{
+    const el=e.target; if(!el.classList.contains("field")||el.dataset.i==null) return;
+    const i=+el.dataset.i,f=el.dataset.f;
+    state.goals[i][f]=(f==="name")?el.value:num(el.value);
+    recompute();
+  });
+  document.addEventListener("click",e=>{
+    const t=e.target;
+    if(t.id==="addGoal"){ state.goals.push({name:"",target:0,saved:0,monthly:0}); renderGoals(); recompute(); }
+    else if(t.dataset.del!=null){ state.goals.splice(+t.dataset.del,1); renderGoals(); recompute(); }
+  });
+  function customConfirm(msg,onYes){
+    const ov=$("#modalOv"); $("#modalMsg").textContent=msg; ov.classList.add("show");
+    const ok=$("#modalOk"),cancel=$("#modalCancel");
+    const close=()=>{ov.classList.remove("show");ok.onclick=null;cancel.onclick=null;ov.onclick=null;};
+    ok.onclick=()=>{close();onYes();}; cancel.onclick=close; ov.onclick=e=>{if(e.target===ov)close();};
+  }
+  function blank(){ return { goals:[{name:"",target:0,saved:0,monthly:0}] }; }
+
+  // two-option modal: used by Reset so buyers can start blank OR reload the sample
+  function choiceModal(msg, okText, onOk, altText, onAlt){
+    const ov=$("#modalOv"); $("#modalMsg").textContent=msg;
+    const ok=$("#modalOk"), alt=$("#modalAlt"), cancel=$("#modalCancel");
+    ok.textContent=okText; alt.textContent=altText; alt.style.display="inline-block"; ov.classList.add("show");
+    const close=()=>{ ov.classList.remove("show"); ok.textContent="Confirm"; alt.style.display="none";
+      ok.onclick=null; alt.onclick=null; cancel.onclick=null; ov.onclick=null; };
+    ok.onclick=()=>{ close(); onOk(); };
+    alt.onclick=()=>{ close(); onAlt(); };
+    cancel.onclick=close;
+    ov.onclick=(e)=>{ if(e.target===ov) close(); };
+  }
+  $("#btnReset").onclick=()=>choiceModal("Start over? Pick a blank planner or reload the sample goals. Your current entries will be cleared.","Start blank",()=>{state=blank();try{localStorage.removeItem(KEY);}catch(e){}renderAll();toast("Blank planner ready");},"Load sample",()=>{state=defaults();try{localStorage.removeItem(KEY);}catch(e){}renderAll();toast("Sample goals loaded");});
+  $("#btnExport").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="beacon-savings.json";a.click();URL.revokeObjectURL(a.href);toast("Exported beacon-savings.json");};
+  $("#btnImport").onclick=()=>$("#fileImport").click();
+  $("#fileImport").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.goals){state=d;renderAll();toast("Imported");}else toast("That file didn't look right");}catch(x){toast("Couldn't read that file");}};
+    r.readAsText(f);e.target.value="";};
+  $("#btnPrint").onclick=()=>window.print();
+  let tT; function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>el.classList.remove("show"),1900);}
+
+  function renderAll(){ renderGoals(); recompute(); }
+  renderAll();
+})();
+</script>
+<div id="bdemo" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:linear-gradient(90deg,#1C2432,#2B3547);border-top:1px solid rgba(232,185,104,.5);color:#EAEDF2;font:600 14px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:12px 18px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center"><span style="color:#E8B968;letter-spacing:2px;font-weight:800">FREE DEMO</span><span>Try everything with sample data. Changes aren't saved, and backups are turned off.</span><span>Get the full Beacon Savings Goals Tracker at <b style="color:#E8B968">etsy.com/shop/BeaconFinancialTools</b></span></div><div style="height:64px"></div>
+<script>(function(){function off(){document.querySelectorAll('button').forEach(function(b){var t=(b.innerText||'').trim();if(/^(\u2193 ?|\u2191 ?)?(Export|Import)$/i.test(t)||/Export|Import/.test(t)&&t.length<14){b.disabled=true;b.title='Available in the full version';b.style.opacity='.4'}});var f=document.querySelectorAll('input[type=file]');f.forEach(function(i){i.disabled=true})}off();setInterval(off,1500);})();</script></body>
+</html>

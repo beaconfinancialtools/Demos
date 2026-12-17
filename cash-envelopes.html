@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><script>(function(){try{var S=Storage.prototype;S.getItem=function(){return null};S.setItem=function(){};S.removeItem=function(){};}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FREE DEMO · Beacon Cash Envelopes</title><style>
+:root{--ink:#0A0E14;--ink2:#0E1219;--gun:#1C2432;--slate:#2B3547;--champ:#E8B968;--champ-br:#FFC93C;--champ-dk:#B07E31;--teal:#5AA9BE;--copper:#C9876A;--green:#7CE38B;--red:#FF8A80;
+--text:#EAEDF2;--steel:#8A97AD;--silver:#C9CFDA;--field:#171D28;--field-br:#2A3447;--line:rgba(201,207,218,.08);--card:#121722;--card-br:rgba(232,185,104,.14);--radius:16px;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:radial-gradient(1200px 600px at 80% -10%,rgba(232,185,104,.06),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(90,169,190,.05),transparent 55%),var(--ink);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100%}
+.wrap{max-width:1160px;margin:0 auto;padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;gap:16px;padding:20px 24px;margin:20px 0 22px;background:linear-gradient(100deg,var(--gun),var(--ink2));border:1px solid var(--card-br);border-radius:var(--radius);box-shadow:0 10px 40px rgba(0,0,0,.45);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;flex:1;min-width:240px}
+.brand svg{width:40px;height:58px;flex-shrink:0;filter:drop-shadow(0 0 14px rgba(255,201,60,.35))}
+.brand .name{font-size:21px;font-weight:800;letter-spacing:3px;line-height:1}.brand .name b{color:var(--champ)}
+.brand .tag{font-size:12px;color:var(--steel);margin-top:5px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap}
+button.tb{background:rgba(255,255,255,.04);color:var(--silver);border:1px solid var(--field-br);padding:9px 14px;border-radius:10px;font:600 12.5px var(--font);cursor:pointer;transition:.15s}
+button.tb:hover{background:rgba(232,185,104,.12);border-color:var(--champ-dk);color:var(--text)}
+button.tb.gold{background:linear-gradient(180deg,var(--champ),var(--champ-dk));color:#14100a;border-color:transparent}
+.hero{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:16px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;min-width:0}
+.cap{font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:var(--steel);text-transform:uppercase}
+.stat .val{font-size:26px;font-weight:800;margin-top:8px;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:var(--silver)}
+.stat .sub{font-size:12px;color:var(--steel);margin-top:4px}
+.ringcard{background:linear-gradient(140deg,var(--slate),var(--ink2));border:1px solid var(--card-br);border-radius:var(--radius);padding:16px 20px;display:flex;align-items:center;gap:18px;min-width:0}
+.ringcard svg{width:96px;height:96px;flex-shrink:0}
+.big{font-size:30px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(180deg,#FFE3A1,var(--champ) 55%,var(--champ-dk));-webkit-background-clip:text;color:transparent;font-variant-numeric:tabular-nums;margin-top:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;box-shadow:0 6px 24px rgba(0,0,0,.25);min-width:0}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.panel h2{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--champ)}
+.ph .sub{color:var(--steel);font-size:12px}.ph .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.field{width:100%;min-width:0;background:var(--field);border:1px solid var(--field-br);border-radius:9px;color:var(--text);font:14px var(--font);padding:8px 10px;transition:.15s}
+select.field{padding:8px 6px}
+.field:focus{outline:none;border-color:var(--champ);background:#1b2230;box-shadow:0 0 0 3px rgba(232,185,104,.12)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.x{background:none;border:0;color:#5a6475;font-size:17px;cursor:pointer;border-radius:7px;height:30px;width:28px}.x:hover{color:var(--red);background:rgba(255,138,128,.08)}
+.add{background:none;border:1px dashed var(--field-br);color:var(--steel);border-radius:9px;padding:7px 12px;font:600 12px var(--font);cursor:pointer;margin-top:6px}
+.add:hover{color:var(--champ);border-color:var(--champ-dk)}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:separate;border-spacing:0 6px}
+table.t th{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--steel);text-transform:uppercase;text-align:left;padding:0 5px 2px;white-space:nowrap}
+table.t th.r{text-align:right}table.t td{padding:0 5px;vertical-align:middle}
+td.calc{font-variant-numeric:tabular-nums;text-align:right;color:var(--silver);font-size:14px;white-space:nowrap}
+.seg{display:flex;background:var(--field);border:1px solid var(--field-br);border-radius:10px;padding:3px}
+.seg button{background:none;border:0;color:var(--steel);font:600 12px var(--font);padding:6px 11px;border-radius:7px;cursor:pointer}
+.seg button.on{background:rgba(232,185,104,.16);color:var(--champ)}
+.legend{display:grid;gap:5px;font-size:12.5px;color:var(--silver);min-width:0}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}.legend span{color:var(--steel);margin-left:5px}
+.pbar{height:18px;border-radius:9px;background:#1a2230;overflow:hidden;position:relative;flex:1;min-width:180px}
+.pbar span{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,var(--champ),var(--champ-br));transition:width .3s}
+.sample{font-size:11.5px;color:var(--steel);margin:-8px 0 16px 4px}
+footer{text-align:center;color:#5a6475;font-size:11.5px;margin-top:26px;line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(5,7,10,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal .box{background:var(--gun);border:1px solid var(--card-br);border-radius:16px;padding:24px;max-width:420px;width:100%}
+.modal h3{font-size:17px;margin-bottom:8px}.modal p{font-size:13.5px;color:var(--silver);line-height:1.55;margin-bottom:18px}
+.modal .btns{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--gun);border:1px solid var(--champ-dk);color:var(--text);padding:10px 18px;border-radius:10px;font-size:13px;z-index:60}
+@media (max-width:900px){.hero{grid-template-columns:1fr 1fr}.ringcard{grid-column:1/-1}}
+@media (max-width:520px){.hero{grid-template-columns:1fr}}
+@media print{.toolbar,.x,.add{display:none!important}html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 145" >
+  <defs>
+    <linearGradient id="bannerGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F5F5"/><stop offset="16%" stop-color="#FFFFFF"/><stop offset="46%" stop-color="#ABABB2"/><stop offset="74%" stop-color="#75757B"/><stop offset="100%" stop-color="#44444A"/>
+    </linearGradient>
+    <radialGradient id="bannerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF6D6" stop-opacity="1"/><stop offset="40%" stop-color="#FFC93C" stop-opacity="0.95"/><stop offset="75%" stop-color="#FF9F1C" stop-opacity="0.45"/><stop offset="100%" stop-color="#FF9F1C" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bannerTowerClip"><path d="M41,79 C39,96 34,116 29,133 L71,133 C66,116 61,96 59,79 Z"/></clipPath>
+    <clipPath id="bannerBaseClip"><path d="M27,133 L73,133 L77,141 L23,141 Z"/></clipPath>
+  </defs>
+  <circle cx="50" cy="46" r="42" fill="url(#bannerGlow)"/>
+  <ellipse cx="50" cy="140" rx="27" ry="4" fill="#000000" opacity="0.4"/>
+  <path d="M42,32 L58,32 L50,14 Z" fill="url(#bannerGrad)" stroke="#55555B" stroke-width=".8"/>
+  <circle cx="50" cy="10" r="4" fill="url(#bannerGrad)"/>
+  <circle cx="48.4" cy="8.4" r="1.1" fill="#FFF3C4" opacity="0.9"/>
+  <rect x="37" y="30" width="26" height="4" fill="url(#bannerGrad)"/>
+  <rect x="40" y="34" width="20" height="24" fill="url(#bannerGlow)"/>
+  <g stroke="#5A5A60" stroke-width="1.1"><line x1="45" y1="34" x2="45" y2="58"/><line x1="50" y1="34" x2="50" y2="58"/><line x1="55" y1="34" x2="55" y2="58"/><line x1="40" y1="42" x2="60" y2="42"/><line x1="40" y1="50" x2="60" y2="50"/></g>
+  <rect x="37" y="58" width="26" height="4" fill="url(#bannerGrad)"/>
+  <line x1="34" y1="66" x2="66" y2="66" stroke="#8B8B92" stroke-width="2"/>
+  <rect x="33" y="74" width="34" height="5" fill="url(#bannerGrad)"/>
+  <path d="M41,79 C39,96 34,116 29,133 L71,133 C66,116 61,96 59,79 Z" fill="url(#bannerGrad)"/>
+  <rect x="50" y="79" width="21" height="54" fill="#000000" opacity="0.15" clip-path="url(#bannerTowerClip)"/>
+  <g stroke="#6E6E75" stroke-width=".9" clip-path="url(#bannerTowerClip)"><line x1="20" y1="94" x2="80" y2="94"/><line x1="20" y1="114" x2="80" y2="114"/></g>
+  <path d="M27,133 L73,133 L77,141 L23,141 Z" fill="url(#bannerGrad)"/>
+  <rect x="42" y="127" width="16" height="5" fill="url(#bannerGrad)"/>
+  <rect x="44" y="108" width="12" height="20" rx="5" fill="#1A1A1A"/>
+  <circle cx="50" cy="113.5" r="2.6" fill="#0A0E14" stroke="#3A3A3A" stroke-width="0.4"/>
+</svg>
+<div><div class="name">BEACON <b>CASH ENVELOPES</b></div><div class="tag">Clarity for every investor, not just the pros.</div></div></div>
+<div class="toolbar"><button class="tb" id="prt">Save / Print</button><button class="tb" id="exp">Export</button><button class="tb" id="imp">Import</button><button class="tb" id="reset">Reset</button><input type="file" id="file" accept=".json" hidden></div></header>
+<style>
+.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.env{position:relative;background:linear-gradient(170deg,#1a2130,#131925);border:1px solid var(--field-br);border-radius:12px;padding:30px 16px 14px;min-width:0;overflow:hidden}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(160deg,#232c3e,#1a2130);clip-path:polygon(0 0,100% 0,50% 100%);opacity:.9}
+.env.sink{border-color:rgba(90,169,190,.35)}.env.low{border-color:rgba(255,138,128,.45)}
+.env .nm{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.env .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kind{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:999px;flex:none}
+.k-spend{background:rgba(232,185,104,.14);color:var(--champ)}.k-sink{background:rgba(90,169,190,.14);color:var(--teal)}
+.env .bal{font-size:24px;font-weight:800;margin-top:8px;font-variant-numeric:tabular-nums}
+.env .meta{font-size:11.5px;color:var(--steel);margin-top:2px}
+.mbar{height:8px;border-radius:5px;background:#1f2735;overflow:hidden;margin-top:10px}.mbar span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--champ),var(--champ-br))}
+.sink .mbar span{background:linear-gradient(90deg,#3E7C8C,var(--teal))}.low .mbar span{background:var(--red)}
+.spend{display:grid;grid-template-columns:1.2fr .7fr 1.4fr auto;gap:10px;align-items:end}
+.spend label{font-size:11px;color:var(--steel);font-weight:600;display:grid;gap:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.cash{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:6px}
+.bill{background:linear-gradient(160deg,#21301f,#16211a);border:1px solid rgba(124,227,139,.25);border-radius:8px;padding:10px 6px;text-align:center}
+.bill b{display:block;font-size:20px;color:var(--green);font-variant-numeric:tabular-nums}.bill span{font-size:11.5px;color:var(--silver)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+.setup .row{display:grid;grid-template-columns:minmax(0,1.6fr) 128px 90px 90px 90px 28px;gap:8px;align-items:center;margin-bottom:6px}
+.setup .hd{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--steel);text-transform:uppercase}
+.log td{font-size:13.5px;padding:7px 6px;border-top:1px solid var(--line);color:var(--silver)}
+.log td:first-child{white-space:nowrap}.log td.amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.log td.in{color:var(--green)}.log td.out{color:var(--text)}
+.zero{color:var(--green)!important}.neg{color:var(--red)!important}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.spend{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cash{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section class="hero">
+ <div class="ringcard"><svg viewBox="0 0 42 42" id="ring"></svg><div><div class="cap">Cash in envelopes</div><div class="big" id="cashTot">$0</div><div class="sub" id="cashSub" style="font-size:12.5px;color:var(--silver);margin-top:4px"></div></div></div>
+ <div class="stat"><div class="cap">Next stuffing day</div><div class="val" id="nextD" style="font-size:22px">—</div><div class="sub" id="nextSub"></div></div>
+ <div class="stat"><div class="cap">Left to assign</div><div class="val" id="left">$0</div><div class="sub" id="leftSub"></div></div>
+ <div class="stat"><div class="cap">Sinking funds</div><div class="val" id="sinkTot" style="color:var(--teal)">$0</div><div class="sub" id="sinkSub"></div></div>
+</section>
+<div class="sample">Sample envelopes shown. Type over them or press Reset → Start blank.</div>
+<div class="panel"><div class="ph"><h2>Log spending</h2><span class="sub">Took cash out of an envelope? Record it here.</span></div>
+ <form class="spend" id="spendForm"><label>Envelope<select class="field" id="spEnv"></select></label><label>Amount<input class="field num" id="spAmt" inputmode="decimal" placeholder="0.00"></label><label>Note<input class="field" id="spNote" placeholder="e.g. Aldi"></label><button class="tb gold" type="submit">Log spending</button></form></div>
+<div class="panel"><div class="ph"><h2>Your envelopes</h2><span class="sub" id="envSub"></span><div class="right actions"><button class="tb gold" id="stuff" type="button">💵 Stuff envelopes</button><button class="tb" id="sweep" type="button">Sweep leftovers</button></div></div>
+ <div class="envs" id="envs"></div></div>
+<div class="panel"><div class="ph"><h2>Cash to withdraw</h2><span class="sub" id="cashSub2"></span><div class="right"><label class="inl" style="font-size:12px;color:var(--steel);display:flex;gap:7px;align-items:center">Largest bill<select class="field" id="maxBill" style="width:84px"><option>100</option><option>50</option><option selected>20</option></select></label></div></div>
+ <div class="cash" id="cash"></div><div class="sample" style="margin:12px 0 0">Ask your bank for these bills and you can stuff every envelope exactly. Amounts are rounded to whole dollars.</div></div>
+<div class="cols">
+ <div class="panel setup"><div class="ph"><h2>Set up</h2><span class="sub">Your paycheck and each envelope's amount</span></div>
+  <div class="goalrow" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px">
+   <label class="inl" style="display:grid;gap:5px;font-size:11px;color:var(--steel)">Paycheck<input class="field num" id="pay" inputmode="decimal"></label>
+   <label class="inl" style="display:grid;gap:5px;font-size:11px;color:var(--steel)">Bills paid by bank<input class="field num" id="bills" inputmode="decimal"></label>
+   <label class="inl" style="display:grid;gap:5px;font-size:11px;color:var(--steel)">Paid every<select class="field" id="freq"><option value="7">Week</option><option value="14">2 weeks</option><option value="15">Twice a month</option><option value="30">Month</option></select></label>
+   <label class="inl" style="display:grid;gap:5px;font-size:11px;color:var(--steel)">Next stuffing<input class="field" type="date" id="next"></label></div>
+  <div class="scroll"><div style="min-width:600px"><div class="row hd"><span>Envelope</span><span>Type</span><span style="text-align:right">Per paycheck</span><span style="text-align:right">Cash now</span><span style="text-align:right">Goal</span><span></span></div><div id="rows"></div></div></div>
+  <button class="add" id="add" type="button">＋ Add envelope</button></div>
+ <div class="panel"><div class="ph"><h2>Activity</h2><span class="sub">Stuffing, spending and sweeps</span></div><div class="scroll"><table class="log" style="width:100%;border-collapse:collapse"><tbody id="log"></tbody></table></div></div>
+</div>
+<footer>Beacon Financial Tools · Cash Envelopes v1.0 · For personal use · Not financial advice<br>Your data stays in this browser. Use Export to back it up.</footer>
+</div><script>{
+
+const $=id=>document.getElementById(id);
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?0:n};
+const money=(n,c)=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:c?2:0,maximumFractionDigits:c?2:0});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+function modal(title,text,btns){const m=el("div","modal"),b=el("div","box");b.append(el("h3",null,title),el("p",null,text));const r=el("div","btns");btns.forEach(([t,cls,fn])=>{const x=el("button","tb"+(cls?" "+cls:""),t);x.onclick=()=>{m.remove();fn&&fn()};r.append(x)});b.append(r);m.append(b);m.onclick=e=>{if(e.target===m)m.remove()};document.body.append(m)}
+function toast(t){const e=el("div","toast",t);document.body.append(e);setTimeout(()=>e.remove(),2200)}
+function inp(val,cls,on,ph,mode){const i=el("input","field"+(cls?" "+cls:""));i.value=val??"";if(ph)i.placeholder=ph;if(mode)i.inputMode=mode;i.oninput=()=>on(i.value);return i}
+function sel(opts,val,on){const s=el("select","field");opts.forEach(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;const op=el("option",null,l);op.value=v;if(String(v)===String(val))op.selected=true;s.append(op)});s.onchange=()=>on(s.value);return s}
+function ring(parts,cols,label){let off=25,s='<circle cx="21" cy="21" r="15.9" fill="none" stroke="#1a2230" stroke-width="5.5"/>';const tot=parts.reduce((a,b)=>a+b,0);
+ parts.forEach((p,i)=>{if(!p||!tot)return;const pc=p/tot*100;s+=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${cols[i%cols.length]}" stroke-width="5.5" stroke-dasharray="${pc} ${100-pc}" stroke-dashoffset="${off}"/>`;off-=pc});
+ if(label)s+=`<text x="21" y="23.3" text-anchor="middle" fill="#EAEDF2" font-size="6.5" font-weight="800">${label}</text>`;return s}
+function wire(def,blank,check){
+ $("reset").onclick=()=>modal("Start over?","This clears everything you've entered. Export first if you want a backup.",[["Cancel"],["Load sample","",()=>start(def())],["Start blank","gold",()=>start(blank())]]);
+ $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download=(window.BACKUP||KEY)+"-backup.json";a.click()};
+ $("imp").onclick=()=>$("file").click();
+ $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!check(d))throw 0;start(d);toast("Backup restored")}catch(x){toast("That file isn't a Beacon backup")}};r.readAsText(f);e.target.value=""}}
+
+
+const KEY="beaconEnvelopeV1";window.BACKUP="beacon-envelopes";
+let S;const uid=()=>Math.random().toString(36).slice(2,9);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const nice=s=>s?parse(s).toLocaleString("en-US",{month:"short",day:"numeric"}):"—";
+function sample(){const n=new Date();n.setDate(n.getDate()+7);
+ const E=[["Groceries","spend",300,142],["Gas","spend",120,58],["Dining out","spend",80,12],["Fun money","spend",60,35],["Household","spend",50,50],["Personal care","spend",40,22],
+  ["Emergency fund","sink",150,1650,3000],["Christmas","sink",75,825,900],["Vacation","sink",100,900,2400],["Car maintenance","sink",40,320,800],["Gifts","sink",50,450,600]].map(e=>({id:uid(),n:e[0],t:e[1],per:e[2],bal:e[3],goal:e[4]||0}));
+ const d=k=>{const x=new Date();x.setDate(x.getDate()-k);return iso(x)};
+ const L=[[d(1),"Groceries",-48.12,"Aldi"],[d(2),"Dining out",-34.5,"Tacos"],[d(3),"Gas",-62,"Shell"],[d(4),"Fun money",-25,"Movie night"],[d(5),"Groceries",-109.88,"Costco"],[d(7),"Personal care",-18,"Haircut tip"]].map(l=>({id:uid(),d:l[0],env:E.find(e=>e.n===l[1]).id,amt:l[2],note:l[3],k:"spend"}));
+ L.push({id:uid(),d:d(7),env:null,amt:1065,note:"Stuffed 11 envelopes",k:"stuff"});
+ return{pay:2200,bills:1135,freq:"14",next:iso(n),maxBill:"20",env:E,log:L,sweepTo:E[6].id}}
+const blank=()=>{const n=new Date();return{pay:0,bills:0,freq:"14",next:iso(n),maxBill:"20",env:[{id:uid(),n:"Groceries",t:"spend",per:0,bal:0,goal:0},{id:uid(),n:"Emergency fund",t:"sink",per:0,bal:0,goal:1000}],log:[],sweepTo:null}};
+const envName=id=>(S.env.find(e=>e.id===id)||{}).n||"—";
+function denoms(amt,max){const D=[100,50,20,10,5,1].filter(x=>x<=max),c={};let a=Math.round(amt);D.forEach(x=>{c[x]=Math.floor(a/x);a-=c[x]*x});return c}
+function stats(){const tot=S.env.reduce((s,e)=>s+num(e.bal),0),per=S.env.reduce((s,e)=>s+num(e.per),0),sinks=S.env.filter(e=>e.t==="sink"),st=sinks.reduce((s,e)=>s+num(e.bal),0),sg=sinks.reduce((s,e)=>s+num(e.goal),0);
+ const spendBal=S.env.filter(e=>e.t==="spend").reduce((s,e)=>s+num(e.bal),0);
+ $("cashTot").textContent=money(tot,Math.round(tot*100)%100!==0);$("cashSub").textContent=money(spendBal)+" spending · "+money(st)+" saving";
+ $("ring").innerHTML=ring([spendBal,st],["#E8B968","#5AA9BE"],S.env.length+"");
+ $("nextD").textContent=nice(S.next);$("nextSub").textContent="Withdraw "+money(per)+" in cash";
+ const left=num(S.pay)-num(S.bills)-per;$("left").textContent=money(left);$("left").className="val "+(Math.abs(left)<.005?"zero":left<0?"neg":"");
+ $("leftSub").textContent=Math.abs(left)<.005?"Every dollar has a job ✓":left<0?"Envelopes are over your paycheck":"Paycheck − bills − envelopes";
+ $("sinkTot").textContent=money(st);$("sinkSub").textContent=sg?Math.round(st/sg*100)+"% of "+money(sg)+" in goals":"Add a goal to a sinking fund";
+ $("envSub").textContent=S.env.length+" envelopes · "+money(per)+" per paycheck";
+ const c=denoms(0,100),mx=+S.maxBill;S.env.forEach(e=>{const d=denoms(num(e.per),mx);for(const k in d)c[k]=(c[k]||0)+d[k]});
+ $("cash").innerHTML="";[100,50,20,10,5,1].filter(x=>x<=mx).forEach(x=>{const b=el("div","bill");b.append(el("b",null,c[x]||0),el("span",null,"× $"+x));$("cash").append(b)});
+ $("cashSub2").textContent=money(S.env.reduce((s,e)=>s+Math.round(num(e.per)),0))+" for your next stuffing day"}
+function cards(){const g=$("envs");g.innerHTML="";S.env.forEach(e=>{const sink=e.t==="sink",bal=num(e.bal),per=num(e.per),pct=sink?(e.goal?bal/e.goal*100:0):(per?bal/per*100:0),low=!sink&&per&&bal<per*.15;
+ const c=el("div","env"+(sink?" sink":"")+(low?" low":""));const nm=el("div","nm");nm.append(el("span",null,e.n||"Envelope"),el("span","kind "+(sink?"k-sink":"k-spend"),sink?"Save":"Spend"));
+ c.append(nm,el("div","bal",money(bal,bal%1!==0)));c.append(el("div","meta",sink?(e.goal?Math.round(pct)+"% of "+money(e.goal)+" goal":"No goal set"):money(per)+" per paycheck · "+Math.round(Math.min(pct,999))+"% left"));
+ const b=el("div","mbar"),s=el("span");s.style.width=Math.max(0,Math.min(100,pct))+"%";b.append(s);c.append(b);g.append(c)});
+ const sel=$("spEnv"),v=sel.value;sel.innerHTML="";S.env.forEach(e=>{const o=el("option",null,(e.n||"Envelope")+" · "+money(num(e.bal)));o.value=e.id;sel.append(o)});if(v)sel.value=v}
+function rows(){const box=$("rows");box.innerHTML="";S.env.forEach((e,i)=>{const r=el("div","row");
+ r.append(inp(e.n,"",v=>{e.n=v;save();soft()},"Envelope name"),sel([["spend","Spending"],["sink","Sinking fund"]],e.t,v=>{e.t=v;save();render()}));
+ r.append(inp(e.per||"","num",v=>{e.per=num(v);save();soft()},"0","decimal"),inp(e.bal||"","num",v=>{e.bal=num(v);save();soft()},"0","decimal"));
+ const g=inp(e.goal||"","num",v=>{e.goal=num(v);save();soft()},e.t==="sink"?"Goal":"—","decimal");g.disabled=e.t!=="sink";r.append(g);
+ const x=el("button","x","×");x.type="button";x.onclick=()=>{S.env.splice(i,1);save();render()};r.append(x);box.append(r)})}
+function logT(){const tb=$("log");tb.innerHTML="";if(!S.log.length){tb.innerHTML='<tr><td style="color:var(--steel)">Nothing logged yet.</td></tr>';return}
+ [...S.log].sort((a,b)=>a.d<b.d?1:-1).slice(0,40).forEach(l=>{const tr=el("tr");tr.append(el("td",null,nice(l.d)),el("td",null,l.k==="stuff"?"Stuffing day":l.k==="sweep"?"Sweep":envName(l.env)),el("td",null,l.note||""));
+  tr.append(el("td","amt "+(l.amt>0?"in":"out"),(l.amt>0?"+":"−")+money(Math.abs(l.amt),1).replace("-","")));const x=el("button","x","×");x.title="Delete (doesn't change balances)";x.onclick=()=>{S.log=S.log.filter(z=>z!==l);save();logT()};const td=el("td");td.append(x);tr.append(td);tb.append(tr)})}
+let st;function soft(){clearTimeout(st);st=setTimeout(()=>{stats();cards()},120)}
+function render(){$("pay").value=S.pay||"";$("bills").value=S.bills||"";$("freq").value=S.freq;$("next").value=S.next;$("maxBill").value=S.maxBill;stats();cards();rows();logT()}
+function start(d){S=d;render();save()}
+$("pay").oninput=e=>{S.pay=num(e.target.value);save();soft()};$("bills").oninput=e=>{S.bills=num(e.target.value);save();soft()};
+$("freq").onchange=e=>{S.freq=e.target.value;save()};$("next").onchange=e=>{S.next=e.target.value;save();stats()};$("maxBill").onchange=e=>{S.maxBill=e.target.value;save();stats()};
+$("add").onclick=()=>{S.env.push({id:uid(),n:"",t:"spend",per:0,bal:0,goal:0});save();render();$("rows").lastChild.querySelector("input").focus()};
+$("spendForm").onsubmit=ev=>{ev.preventDefault();const e=S.env.find(x=>x.id===$("spEnv").value),a=num($("spAmt").value);if(!e||!(a>0)){toast("Pick an envelope and enter an amount");return}
+ e.bal=Math.round((num(e.bal)-a)*100)/100;S.log.push({id:uid(),d:iso(new Date()),env:e.id,amt:-a,note:$("spNote").value,k:"spend"});$("spAmt").value="";$("spNote").value="";save();render();toast("Logged "+money(a,1)+" from "+e.n)};
+$("stuff").onclick=()=>modal("Stuff your envelopes?","Adds each envelope's per-paycheck amount to its cash, logs it, and moves your next stuffing day forward.",[["Cancel"],["Stuff envelopes","gold",()=>{
+ let t=0;S.env.forEach(e=>{e.bal=Math.round((num(e.bal)+num(e.per))*100)/100;t+=num(e.per)});S.log.push({id:uid(),d:iso(new Date()),env:null,amt:t,note:"Stuffed "+S.env.length+" envelopes",k:"stuff"});
+ const d=parse(S.next||iso(new Date()));if(S.freq==="30")d.setMonth(d.getMonth()+1);else if(S.freq==="15")d.setDate(d.getDate()+(d.getDate()<15?15:-14)),d.getDate()<15&&d.setMonth(d.getMonth()+1);else d.setDate(d.getDate()+(+S.freq));S.next=iso(d);save();render();toast("Envelopes stuffed with "+money(t))}]]);
+$("sweep").onclick=()=>{const sinks=S.env.filter(e=>e.t==="sink"),left=S.env.filter(e=>e.t==="spend").reduce((s,e)=>s+Math.max(0,num(e.bal)),0);
+ if(!sinks.length){toast("Add a sinking fund first");return}if(!left){toast("No leftover cash to sweep");return}
+ const m=el("div","modal"),b=el("div","box");b.append(el("h3",null,"Sweep "+money(left,1)+" of leftovers?"),el("p",null,"Moves the cash left in every spending envelope into one sinking fund, then empties those envelopes for a fresh start."));
+ const s=sel(sinks.map(e=>[e.id,e.n]),S.sweepTo||sinks[0].id,v=>{S.sweepTo=v});s.style.marginBottom="16px";b.append(s);const r=el("div","btns");
+ const c=el("button","tb","Cancel");c.onclick=()=>m.remove();const g=el("button","tb gold","Sweep it");g.onclick=()=>{const to=S.env.find(e=>e.id===(s.value));S.env.filter(e=>e.t==="spend").forEach(e=>e.bal=Math.min(0,num(e.bal)));to.bal=Math.round((num(to.bal)+left)*100)/100;S.sweepTo=to.id;S.log.push({id:uid(),d:iso(new Date()),env:to.id,amt:left,note:"Leftovers swept to "+to.n,k:"sweep"});m.remove();save();render();toast("Swept "+money(left,1)+" to "+to.n)};
+ r.append(c,g);b.append(r);m.append(b);document.body.append(m)};
+wire(sample,blank,d=>Array.isArray(d.env));
+start(load()||sample());
+
+try{document.getElementById("prt").onclick=()=>window.print()}catch(e){}
+}</script><div id="bdemo" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:linear-gradient(90deg,#1C2432,#2B3547);border-top:1px solid rgba(232,185,104,.5);color:#EAEDF2;font:600 14px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:12px 18px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center"><span style="color:#E8B968;letter-spacing:2px;font-weight:800">FREE DEMO</span><span>Try everything with sample data. Changes aren't saved, and backups are turned off.</span><span>Get the full Beacon Cash Envelopes at <b style="color:#E8B968">etsy.com/shop/BeaconFinancialTools</b></span></div><div style="height:64px"></div>
+<script>(function(){function off(){document.querySelectorAll('button').forEach(function(b){var t=(b.innerText||'').trim();if(/^(\u2193 ?|\u2191 ?)?(Export|Import)$/i.test(t)||/Export|Import/.test(t)&&t.length<14){b.disabled=true;b.title='Available in the full version';b.style.opacity='.4'}});var f=document.querySelectorAll('input[type=file]');f.forEach(function(i){i.disabled=true})}off();setInterval(off,1500);})();</script></body></html>
